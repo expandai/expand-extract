@@ -1,0 +1,18 @@
+Expand Extract
+Copyright 2026 Expand AI
+
+This product includes the LoRA adapters and extraction heads of three models trained on top of
+Gemma 4 (google/gemma-4-E2B-it, google/gemma-4-E4B-it, google/gemma-4-12B-it) by Google, which are
+licensed under the Apache License, Version 2.0. The base model weights are not included; they are
+downloaded from Hugging Face. The tokenizer files in weights/ are Gemma 4's.
+
+This product includes Turion Extract's inference package (vendor/turion-extract), unmodified:
+  Turion Extract alpha
+  Copyright 2026 Turion AI (https://turion.ai)
+  Licensed under the Apache License, Version 2.0 (see vendor/turion-extract/LICENSE and NOTICE).
+
+expand_extract/data/sources.py is a rewrite of the suite builders of the Extract Index kit
+(github.com/balys/extract-index), MIT License.
+
+The training pipeline downloads SQuAD 2.0 (CC BY-SA 4.0), DROP (CC BY-SA 4.0), TAT-QA (CC BY 4.0),
+CUAD (CC BY 4.0), CORD v2 (CC BY 4.0) and Few-NERD (CC BY-SA 4.0); none of them is redistributed here.

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "turion-extract"
+version = "0.1.0"
+description = "Inference code for Turion Extract: state + typed fields -> one typed value or null per field"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = ["torch>=2.6", "transformers>=5.0", "peft>=0.17", "safetensors", "numpy"]
+
+[project.optional-dependencies]
+serve = ["fastapi", "uvicorn"]
+
+[tool.setuptools.packages.find]
+include = ["turion_extract*"]
