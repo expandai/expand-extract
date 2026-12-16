@@ -11,7 +11,7 @@ null when the document does not say. Three sizes, each Gemma 4 with a LoRA adapt
 | Turion Extract alpha (previous best) | Gemma 4 12B | 71.78 (75.30 as published) | 0.112 |
 
 Extract Index with SQuAD 2.0's questions shuffled, all 1,997 requests; seconds on one A100, one request at a time.
-**How it works and results: see [BLOG.md](BLOG.md).**
+**How it works and results: see [the blog post](https://expand.ai/blog/fast-accurate-structured-data-from-documents).**
 
 This repository holds the inference code, the full training pipeline and the synthetic document generator, under
 Apache-2.0; the weights are on Hugging Face.
