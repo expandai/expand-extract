@@ -16,8 +16,8 @@ from pathlib import Path
 
 import torch
 
-from expand_extract.cache import HEADROOM, TIERS, FullStaticCache, TieredCache, bucket, share_storage
-from expand_extract.models import ModelSpec
+from expand_extruct.cache import HEADROOM, TIERS, FullStaticCache, TieredCache, bucket, share_storage
+from expand_extruct.models import ModelSpec
 
 log = logging.getLogger(__name__)
 END_OF_TURN = '<turn|>'  # the token Gemma 4 ends its replies with

@@ -5,8 +5,8 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from expand_extract.cache import FullStaticCache, TieredCache, share_storage
-from expand_extract.decode import Branches
+from expand_extruct.cache import FullStaticCache, TieredCache, share_storage
+from expand_extruct.decode import Branches
 from tests.gpu.conftest import tokens
 
 SUPPRESSED = 5

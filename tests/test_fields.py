@@ -1,5 +1,5 @@
 """Parallel fields (fields.py)."""
-from expand_extract.fields import PROMPT, field_values, parallel_sequence, read_value
+from expand_extruct.fields import PROMPT, field_values, parallel_sequence, read_value
 
 
 def test_read_value_takes_the_first_whole_value():

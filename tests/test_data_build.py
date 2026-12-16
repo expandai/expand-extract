@@ -7,9 +7,9 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from expand_extract.data import build as B
-from expand_extract.data.download import SOURCES as DOWNLOADS
-from expand_extract.data.rows import ROW_KEYS, read_rows, write_rows
+from expand_extruct.data import build as B
+from expand_extruct.data.download import SOURCES as DOWNLOADS
+from expand_extruct.data.rows import ROW_KEYS, read_rows, write_rows
 from tests.test_data_sources import (CUAD_CATEGORIES, SQUAD_RECORDS, TATQA_DOC, cord_record, cuad_contract, cuad_table,
                                fewnerd_records)
 

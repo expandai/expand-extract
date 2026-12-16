@@ -12,7 +12,7 @@ This product includes Turion Extract's inference package (vendor/turion-extract)
   Copyright 2026 Turion AI (https://turion.ai)
   Licensed under the Apache License, Version 2.0 (see vendor/turion-extract/LICENSE and NOTICE).
 
-expand_extract/data/sources.py is a rewrite of the suite builders of the Extract Index kit
+expand_extruct/data/sources.py is a rewrite of the suite builders of the Extract Index kit
 (github.com/balys/extract-index), MIT License.
 
 The training pipeline downloads SQuAD 2.0 (CC BY-SA 4.0), DROP (CC BY-SA 4.0), TAT-QA (CC BY 4.0),

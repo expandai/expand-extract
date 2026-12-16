@@ -1,7 +1,7 @@
-"""Command line: `expand-extract extract` answers one request, `expand-extract evaluate` decodes a suite.
+"""Command line: `expand-extruct extract` answers one request, `expand-extruct evaluate` decodes a suite.
 
-    expand-extract extract --model medium --request request.json
-    expand-extract evaluate --model medium --suite <dir of *.jsonl.gz> --out <new dir> [--limit 100]
+    expand-extruct extract --model medium --request request.json
+    expand-extruct evaluate --model medium --suite <dir of *.jsonl.gz> --out <new dir> [--limit 100]
 
 A request file holds one request in the Extract Index format: {"state": "...", "fields": {"name": {"type": "text"}, ...},
 "reference_date": "2026-10-20"}. A suite is a directory of gzip JSON-lines files with one {"id", "request", ...} per line;
@@ -16,7 +16,7 @@ from pathlib import Path
 
 from jsonargparse import CLI
 
-from expand_extract.models import ModelName
+from expand_extruct.models import ModelName
 
 
 def extract(request: Path, model: ModelName = 'medium', weights: Path | None = None):
@@ -27,7 +27,7 @@ def extract(request: Path, model: ModelName = 'medium', weights: Path | None = N
         model: small (Gemma 4 E2B), medium (Gemma 4 E4B) or large (Gemma 4 12B).
         weights: Another weights directory for the same base (default: the released weights of `model`).
     """
-    from expand_extract.api import ExtractModel
+    from expand_extruct.api import ExtractModel
 
     loaded = ExtractModel.load(model, weights)
     result = loaded.extract(json.loads(request.read_text()))
@@ -54,7 +54,7 @@ def evaluate(suite: Path, out: Path, model: ModelName = 'medium', weights: Path 
         weights: Another weights directory for the same base (default: the released weights of `model`).
         limit: Only the first this many requests (in file order).
     """
-    from expand_extract.api import ExtractModel
+    from expand_extruct.api import ExtractModel
 
     assert limit is None or limit > 0, limit
     out.mkdir(parents=True, exist_ok=True)

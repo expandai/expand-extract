@@ -16,7 +16,7 @@ Steps (each recorded in `manifest.json` next to the two files):
 The defaults are the released models' recipe. Only step 4 needs torch and the vendored turion_extract package, and only
 `main` imports them.
 
-Usage: python -m expand_extract.data.build --raw <download dir> --out <new dir>
+Usage: python -m expand_extruct.data.build --raw <download dir> --out <new dir>
        smoke: add --max_documents_per_source 50 --synth_n 100
 """
 import hashlib
@@ -27,11 +27,11 @@ from pathlib import Path
 
 from jsonargparse import CLI
 
-from expand_extract.data import sources as S
-from expand_extract.data import synth
-from expand_extract.data.download import CUAD_TRAIN, SOURCES as DOWNLOADS
-from expand_extract.data.rows import ROW_KEYS, write_rows
-from expand_extract.models import MODELS, TOKENIZER_FILES, released_weights
+from expand_extruct.data import sources as S
+from expand_extruct.data import synth
+from expand_extruct.data.download import CUAD_TRAIN, SOURCES as DOWNLOADS
+from expand_extruct.data.rows import ROW_KEYS, write_rows
+from expand_extruct.models import MODELS, TOKENIZER_FILES, released_weights
 
 SOURCES = ('squad2', 'cuad', 'cord', 'drop', 'tatqa', 'fewnerd')  # row order before the shuffle
 EXCLUSIONS = Path(__file__).with_name('exclusions.json')

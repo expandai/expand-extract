@@ -1,5 +1,5 @@
 """Guesses checked with the drafts (guesses.py)."""
-from expand_extract.guesses import Copier, Proposal, choose, heads_spans, open_string, value_end
+from expand_extruct.guesses import Copier, Proposal, choose, heads_spans, open_string, value_end
 
 FIELDS = {'a': {}, 'b': {}}
 

@@ -2,8 +2,8 @@
 import pytest
 from pydantic import ValidationError
 
-from expand_extract.reply import target_json, whole_as_integer
-from expand_extract.request import ExtractRequest, value_fits
+from expand_extruct.reply import target_json, whole_as_integer
+from expand_extruct.request import ExtractRequest, value_fits
 
 
 def test_target_json_in_field_order_whole_numbers_as_integers_nothing_as_empty_list():

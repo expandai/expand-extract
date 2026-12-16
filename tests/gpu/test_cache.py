@@ -2,7 +2,7 @@
 import pytest
 import torch
 
-from expand_extract.cache import BUCKETS, FullStaticCache, TieredCache, bucket, share_storage
+from expand_extruct.cache import BUCKETS, FullStaticCache, TieredCache, bucket, share_storage
 
 
 def test_a_pass_is_padded_to_the_next_compiled_length():

@@ -9,8 +9,8 @@ and to itself, at the positions right after the prompt; training reads all of a 
 import json
 from dataclasses import dataclass
 
-from expand_extract.grammar import NUMBER, Scanner
-from expand_extract.reply import target_json
+from expand_extruct.grammar import NUMBER, Scanner
+from expand_extruct.reply import target_json
 
 VALUE_PHASES = ('space', 'start', 'string', 'list', 'null')
 PROMPT, PAD = -1, -2  # owner of a prompt token and of a padding token (a continuation's tokens are owned by their field's index)

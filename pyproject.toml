@@ -1,5 +1,5 @@
 [project]
-name = "expand-extract"
+name = "expand-extruct"
 version = "0.1.0"
 description = "Expand Extruct: Gemma 4 extraction models that point at every field in one pass, then write all fields in parallel"
 readme = "README.md"
@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.scripts]
-expand-extract = "expand_extract.cli:main"
+expand-extruct = "expand_extruct.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8.3"]
@@ -45,10 +45,10 @@ requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["expand_extract*"]
+include = ["expand_extruct*"]
 
 [tool.setuptools.package-data]
-expand_extract = ["data/*.json"]
+expand_extruct = ["data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

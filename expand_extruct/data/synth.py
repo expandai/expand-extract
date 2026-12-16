@@ -14,7 +14,7 @@ document does not state (gold null).
 Pure stdlib and deterministic: row i depends only on (seed, i). The released models' training data holds
 generate(15000, seed=0) (build.py drops the "meta" key).
 
-CLI: python -m expand_extract.data.synth --n 15000 --seed 0 --out synth.jsonl.gz
+CLI: python -m expand_extruct.data.synth --n 15000 --seed 0 --out synth.jsonl.gz
 """
 from __future__ import annotations
 

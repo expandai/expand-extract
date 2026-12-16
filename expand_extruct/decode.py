@@ -12,10 +12,10 @@ import time
 
 import torch
 
-from expand_extract.cache import BUCKETS, bucket
-from expand_extract.field_decode import drive, field_loops
-from expand_extract.fields import PAD, PROMPT, read_value
-from expand_extract.model import Clock, Loaded
+from expand_extruct.cache import BUCKETS, bucket
+from expand_extruct.field_decode import drive, field_loops
+from expand_extruct.fields import PAD, PROMPT, read_value
+from expand_extruct.model import Clock, Loaded
 
 log = logging.getLogger(__name__)
 

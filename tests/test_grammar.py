@@ -1,5 +1,5 @@
 """What a one-line JSON reply determines (grammar.py)."""
-from expand_extract.grammar import Forcing, Scanner, string_step, token_texts
+from expand_extruct.grammar import Forcing, Scanner, string_step, token_texts
 
 FIELDS = {'total': {'type': 'number'}, 'names': {'type': 'list', 'items': 'text'}, 'city': {'type': 'text'}}
 

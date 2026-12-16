@@ -1,7 +1,7 @@
 """train/label.py: batched greedy decoding of every field of many requests is each field decoded alone."""
 import torch
 
-from expand_extract.train import label
+from expand_extruct.train import label
 from tests.gpu.conftest import WINDOW, tokens
 
 SUPPRESSED = 5

@@ -6,11 +6,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from expand_extract.data import synth
-from expand_extract.field_decode import drive, field_loops
-from expand_extract.fields import one_field
-from expand_extract.models import MODELS, TOKENIZER_FILES, released_weights
-from expand_extract.reply import target_json
+from expand_extruct.data import synth
+from expand_extruct.field_decode import drive, field_loops
+from expand_extruct.fields import one_field
+from expand_extruct.models import MODELS, TOKENIZER_FILES, released_weights
+from expand_extruct.reply import target_json
 
 OFF_SCRIPT = 5  # what the scripted model writes once it has been fed a token that is not its script's
 

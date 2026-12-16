@@ -1,6 +1,6 @@
 import random
 
-from expand_extract.train.batching import micro_batches, plan_steps, rank_share
+from expand_extruct.train.batching import micro_batches, plan_steps, rank_share
 
 
 def test_micro_batches_fit_budget_and_cover_all():

@@ -22,11 +22,11 @@ from pathlib import Path
 import torch
 import torch.distributed as dist
 
-from expand_extract.data.rows import read_rows
-from expand_extract.models import MODELS, TOKENIZER_FILES, ModelName, released_weights, sha256
-from expand_extract.train.batching import micro_batches, plan_steps, rank_share
-from expand_extract.train.lm import build_model, check_trainable
-from expand_extract.train.task import HParams, JointTask, Parts
+from expand_extruct.data.rows import read_rows
+from expand_extruct.models import MODELS, TOKENIZER_FILES, ModelName, released_weights, sha256
+from expand_extruct.train.batching import micro_batches, plan_steps, rank_share
+from expand_extruct.train.lm import build_model, check_trainable
+from expand_extruct.train.task import HParams, JointTask, Parts
 
 PACKAGES = ('torch', 'transformers', 'tokenizers', 'huggingface_hub', 'peft', 'accelerate', 'safetensors', 'numpy', 'jsonargparse', 'pydantic')
 
@@ -165,7 +165,7 @@ def train_task(task_class: type[JointTask], train: Path, val: Path, base: ModelN
     from turion_extract import model as M
     from turion_extract import score as S
 
-    from expand_extract.api import base_snapshot
+    from expand_extruct.api import base_snapshot
 
     acc = Accelerator()
     rank, world, device = acc.process_index, acc.num_processes, acc.device

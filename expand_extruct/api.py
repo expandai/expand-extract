@@ -1,6 +1,6 @@
 """The Python API: load a released model once, then extract any number of requests.
 
-    from expand_extract import ExtractModel
+    from expand_extruct import ExtractModel
     model = ExtractModel.load('medium')
     result = model.extract({'state': 'Invoice INV-001 ...', 'fields': {'invoice_number': {'type': 'text'}}})
     result['answers']  # {'invoice_number': {'value': 'INV-001'}}
@@ -14,8 +14,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from expand_extract.models import MODELS, ModelName, ModelSpec, hub_snapshot, released_weights
-from expand_extract.request import ExtractRequest, value_fits
+from expand_extruct.models import MODELS, ModelName, ModelSpec, hub_snapshot, released_weights
+from expand_extruct.request import ExtractRequest, value_fits
 
 log = logging.getLogger(__name__)
 MAX_NEW_TOKENS = 1024  # per field, as the models were measured
@@ -73,7 +73,7 @@ class ExtractModel:
         if weights is None:
             weights = released_weights(spec)
         snapshot = base_snapshot(spec)
-        gpu = ThreadPoolExecutor(max_workers=1, thread_name_prefix='expand-extract-gpu')
+        gpu = ThreadPoolExecutor(max_workers=1, thread_name_prefix='expand-extruct-gpu')
         loaded, branches, startup = gpu.submit(prepare, spec, snapshot, weights, cache_len, max_new_tokens).result()
         return cls(spec, loaded, branches, startup, gpu, cache_len, max_new_tokens)
 
@@ -85,7 +85,7 @@ class ExtractModel:
         return self.gpu.submit(self._extract, request).result()
 
     def _extract(self, request: dict) -> dict:
-        from expand_extract.decode import decode
+        from expand_extruct.decode import decode
 
         prompt = len(self.loaded.prompt_ids(request))  # the layout refuses a prompt past its max_len (turion_extract.layout.TooLong)
         if prompt + self.loaded.headroom + FIELD_ROOM * len(request['fields']) > self.cache_len:
@@ -100,8 +100,8 @@ def prepare(spec: ModelSpec, snapshot: Path, weights: Path, cache_len: int, max_
     import torch
 
     import turion_extract
-    from expand_extract.decode import Branches, decode
-    from expand_extract.model import build, check_shared_pass
+    from expand_extruct.decode import Branches, decode
+    from expand_extruct.model import build, check_shared_pass
 
     log.info('turion_extract from %s', turion_extract.__file__)
     loaded = build(spec, snapshot, weights, cache_len)

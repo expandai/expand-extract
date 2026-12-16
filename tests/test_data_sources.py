@@ -1,4 +1,4 @@
-"""Converters of the public sources to Extract Index requests (expand_extract/data/sources.py), on small hand-made records."""
+"""Converters of the public sources to Extract Index requests (expand_extruct/data/sources.py), on small hand-made records."""
 import json
 import random
 
@@ -6,7 +6,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from expand_extract.data import sources as S
+from expand_extruct.data import sources as S
 
 
 # --------------------------------------------------------------------------- SQuAD 2.0

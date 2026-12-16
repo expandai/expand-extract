@@ -9,7 +9,7 @@ it is read.
 Each source goes into its own directory `<root>/<source>/`: the files under `raw/` at their paths in the dataset repo
 (CORD: `train.ground_truth.jsonl` instead) and `source.json` with the repo, revision and file list.
 
-Usage: python -m expand_extract.data.download --root <dir>
+Usage: python -m expand_extruct.data.download --root <dir>
 """
 import json
 import os

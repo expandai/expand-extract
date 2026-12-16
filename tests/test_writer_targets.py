@@ -1,7 +1,7 @@
 """The heads' training rows from the writer's answers (train/writer_targets.py)."""
 import pytest
 
-from expand_extract.train.writer_targets import build, kind_ok, same, writer_row
+from expand_extruct.train.writer_targets import build, kind_ok, same, writer_row
 
 ROW = {'id': 'r1', 'source': 'docs', 'request': {'state': 'x', 'fields': {'total': {'type': 'number', 'decimals': 2}, 'names': {'type': 'list', 'items': 'text'}, 'city': {'type': 'text'}}},
        'gold': {'total': {'value': 7758.0}, 'names': {'value': None}, 'city': {'value': 'Oslo'}}}

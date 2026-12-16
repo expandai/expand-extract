@@ -6,7 +6,7 @@ are trained further on the joint model's own greedy answers. The hidden states a
 was trained. After the run, every LoRA tensor of final/ is checked against the joint model's (check_frozen).
 
 Usage:
-  torchrun --standalone --nproc_per_node 2 -m expand_extract.train.heads --train <runs>/heads-data/train.jsonl.gz \
+  torchrun --standalone --nproc_per_node 2 -m expand_extruct.train.heads --train <runs>/heads-data/train.jsonl.gz \
       --val <runs>/heads-data/val.jsonl.gz --base medium --run_dir <runs>/heads --init_from <runs>/joint/final
 """
 import json
@@ -17,9 +17,9 @@ import torch
 from jsonargparse import CLI
 from safetensors.torch import load_file
 
-from expand_extract.models import ModelName
-from expand_extract.train.loop import train_task
-from expand_extract.train.task import HeadsOnlyTask, HParams
+from expand_extruct.models import ModelName
+from expand_extruct.train.loop import train_task
+from expand_extruct.train.task import HeadsOnlyTask, HParams
 
 
 def compare(before: dict[str, torch.Tensor], after: dict[str, torch.Tensor]) -> dict:

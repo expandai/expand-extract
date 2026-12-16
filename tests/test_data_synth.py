@@ -3,7 +3,7 @@ import gzip
 import hashlib
 import json
 
-from expand_extract.data import synth
+from expand_extruct.data import synth
 
 # sha256 of the concatenated json.dumps(row, ensure_ascii=False) of synth.generate(200, 0). The released models' training
 # data holds generate(15000, 0); any change to the generator that changes its output changes this hash.

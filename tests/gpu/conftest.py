@@ -12,8 +12,8 @@ WINDOW = 8
 def tiny_config():
     from transformers.models.gemma4_unified.configuration_gemma4_unified import Gemma4UnifiedTextConfig
 
-    from expand_extract.api import base_snapshot
-    from expand_extract.models import MODELS
+    from expand_extruct.api import base_snapshot
+    from expand_extruct.models import MODELS
 
     real = json.loads((base_snapshot(MODELS['large']) / 'config.json').read_text())['text_config']
     small = {'hidden_size': 64, 'intermediate_size': 128, 'head_dim': 16, 'global_head_dim': 32, 'num_attention_heads': 4, 'num_key_value_heads': 2,

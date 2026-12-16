@@ -3,8 +3,8 @@ itself only, as if alone."""
 import pytest
 import torch
 
-from expand_extract.fields import PAD, alone_sequence, parallel_sequence
-from expand_extract.train import layout
+from expand_extruct.fields import PAD, alone_sequence, parallel_sequence
+from expand_extruct.train import layout
 from tests.gpu.conftest import WINDOW, tokens
 
 

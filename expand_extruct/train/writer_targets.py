@@ -8,7 +8,7 @@ the document are kept: the heads' loss leaves them out (not learnable), as it do
 compare how many fields are learnable with the writer's answers and with the gold ones.
 
 Usage:
-  python -m expand_extract.train.writer_targets --rows <data>/train.jsonl.gz --labels '[<runs>/labels/train-0/results.jsonl, ...]' \
+  python -m expand_extruct.train.writer_targets --rows <data>/train.jsonl.gz --labels '[<runs>/labels/train-0/results.jsonl, ...]' \
       --tokenizer <runs>/joint/final --out <runs>/heads-data/train.jsonl.gz
 """
 import json
@@ -17,8 +17,8 @@ from pathlib import Path
 
 from jsonargparse import CLI
 
-from expand_extract.data.rows import read_rows, write_rows
-from expand_extract.reply import whole_as_integer
+from expand_extruct.data.rows import read_rows, write_rows
+from expand_extruct.reply import whole_as_integer
 
 NUMERIC = ('number', 'duration')
 

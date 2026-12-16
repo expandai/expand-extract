@@ -11,10 +11,10 @@ model's own next token, so the reply is exactly the model's greedy reply:
 """
 from dataclasses import dataclass
 
-from expand_extract.fields import one_field
-from expand_extract.grammar import Forcing, token_texts
-from expand_extract.guesses import Copier, heads_spans, value_end, value_starts
-from expand_extract.reply import target_json
+from expand_extruct.fields import one_field
+from expand_extruct.grammar import Forcing, token_texts
+from expand_extruct.guesses import Copier, heads_spans, value_end, value_starts
+from expand_extruct.reply import target_json
 
 WINDOW = 16  # draft tokens of the next field offered after a guess that the current value ends
 

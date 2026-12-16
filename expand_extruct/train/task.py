@@ -21,9 +21,9 @@ import torch
 from pydantic import ConfigDict
 from pydantic.dataclasses import dataclass as pydantic_dataclass
 
-from expand_extract.fields import alone_sequence, continuations, parallel_sequence
-from expand_extract.train import layout
-from expand_extract.train.lm import CLOSE, answer_nll, check_head, collate, greedy_tokens, pad_right
+from expand_extruct.fields import alone_sequence, continuations, parallel_sequence
+from expand_extruct.train import layout
+from expand_extruct.train.lm import CLOSE, answer_nll, check_head, collate, greedy_tokens, pad_right
 
 BF16_NOISE = 0.25  # check(): a field's hidden states together against alone may differ by this share of their norm (bf16)
 

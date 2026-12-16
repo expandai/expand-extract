@@ -8,7 +8,7 @@ positions, so a continuation's window reaches back into the prompt exactly as fa
 """
 import torch
 
-from expand_extract.fields import PAD, PROMPT
+from expand_extruct.fields import PAD, PROMPT
 
 
 def masks(owner: torch.Tensor, pos: torch.Tensor, window: int) -> dict[str, torch.Tensor]:

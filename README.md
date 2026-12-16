@@ -30,7 +30,7 @@ uv sync
 ## Quickstart
 
 ```bash
-uv run expand-extract extract --model medium --request examples/request.json
+uv run expand-extruct extract --model medium --request examples/request.json
 ```
 
 ```json
@@ -44,7 +44,7 @@ uv run expand-extract extract --model medium --request examples/request.json
 From Python:
 
 ```python
-from expand_extract import ExtractModel
+from expand_extruct import ExtractModel
 
 model = ExtractModel.load('medium')  # compiles every pass shape first: several minutes
 result = model.extract({
@@ -71,7 +71,7 @@ To decode a whole suite of requests in the benchmark's format (a directory of `*
 per line), writing one record per request:
 
 ```bash
-uv run expand-extract evaluate --model medium --suite <dir> --out <new dir>
+uv run expand-extruct evaluate --model medium --suite <dir> --out <new dir>
 ```
 
 Loading compiles the passes for every shape they take (CUDA graphs) before the first request: 10 to 15 minutes the first
@@ -82,7 +82,7 @@ time, a few minutes once torch's compile cache is warm. A prompt and its fields 
 On Hugging Face: [expandaix/expand-extruct-small](https://huggingface.co/expandaix/expand-extruct-small),
 [-medium](https://huggingface.co/expandaix/expand-extruct-medium) and [-large](https://huggingface.co/expandaix/expand-extruct-large),
 each with the model's LoRA adapter and heads, its model card (`turion_extract.json`) and the tokenizer it was trained
-with. `expand_extract/models.py` pins the commit of each and of its base checkpoint, and every file's sha256, checked
+with. `expand_extruct/models.py` pins the commit of each and of its base checkpoint, and every file's sha256, checked
 when a model loads. The large model's tokenizer is the one it was trained with, which differs slightly from the current
 Gemma 4 12B tokenizer on Hugging Face.
 
@@ -91,16 +91,16 @@ Gemma 4 12B tokenizer on Hugging Face.
 ```bash
 GPUS=0,1 scripts/train.sh medium runs/medium      # the released recipe (about 6 H100-hours for medium)
 GPUS=0 scripts/train.sh small runs/smoke smoke     # a few hundred rows: checks that the pipeline runs
-uv run expand-extract evaluate --model medium --weights runs/medium/heads/final --suite <dir> --out <new dir>
+uv run expand-extruct evaluate --model medium --weights runs/medium/heads/final --suite <dir> --out <new dir>
 ```
 
 The steps, each also a module with its own command line: download the six public datasets' training splits
-(`expand_extract.data.download`; SQuAD 2.0, DROP, TAT-QA, CUAD, CORD v2, Few-NERD, not redistributed here) and build the
-rows with the synthetic documents (`expand_extract.data.build`, `expand_extract.data.synth`); train the LoRA and the heads
-together (`expand_extract.train.joint`); label every training row with the model's own answers
-(`expand_extract.train.label`, `expand_extract.train.writer_targets`); train the heads again on those answers with the
-LoRA frozen and checked bit for bit (`expand_extract.train.heads`). Documents that appear in the benchmark or in our
-development set are left out (`expand_extract/data/exclusions.json`).
+(`expand_extruct.data.download`; SQuAD 2.0, DROP, TAT-QA, CUAD, CORD v2, Few-NERD, not redistributed here) and build the
+rows with the synthetic documents (`expand_extruct.data.build`, `expand_extruct.data.synth`); train the LoRA and the heads
+together (`expand_extruct.train.joint`); label every training row with the model's own answers
+(`expand_extruct.train.label`, `expand_extruct.train.writer_targets`); train the heads again on those answers with the
+LoRA frozen and checked bit for bit (`expand_extruct.train.heads`). Documents that appear in the benchmark or in our
+development set are left out (`expand_extruct/data/exclusions.json`).
 
 The released models were trained on an earlier build of the same data: it read only the first of CUAD's three training
 shards and still held 100 CORD receipts that the pipeline now holds out for our development set, so the pipeline's build

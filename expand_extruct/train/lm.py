@@ -74,7 +74,7 @@ def build_model(snapshot, device, attn: str):
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForImageTextToText
 
-    from expand_extract.model import attention
+    from expand_extruct.model import attention
 
     lm = AutoModelForImageTextToText.from_pretrained(snapshot, dtype=torch.bfloat16, attn_implementation=attention(snapshot) if attn == 'sdpa' else attn,
                                                      device_map={'': device})

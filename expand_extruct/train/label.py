@@ -10,7 +10,7 @@ Output: <out>/results.jsonl, one record per request ({id, answers, missing, hit_
 finish; a rerun leaves out the ids the file holds.
 
 Usage (one GPU per process; split the rows with --shard/--shards over several GPUs):
-  python -m expand_extract.train.label --rows <data>/train.jsonl.gz --model_dir <runs>/joint/final --base medium \
+  python -m expand_extruct.train.label --rows <data>/train.jsonl.gz --model_dir <runs>/joint/final --base medium \
       --out <runs>/labels/train-0 --shard 0 --shards 2
 """
 import json
@@ -21,10 +21,10 @@ from pathlib import Path
 import torch
 from jsonargparse import CLI
 
-from expand_extract.data.rows import read_rows
-from expand_extract.fields import PAD, PROMPT, key_text, read_value, value_over
-from expand_extract.grammar import Scanner
-from expand_extract.models import MODELS, ModelName
+from expand_extruct.data.rows import read_rows
+from expand_extruct.fields import PAD, PROMPT, key_text, read_value, value_over
+from expand_extruct.grammar import Scanner
+from expand_extruct.models import MODELS, ModelName
 
 STAGES = (64, 256, 704)  # steps of each stage; a field may write their sum, 1,024 tokens
 
@@ -155,8 +155,8 @@ def main(rows: Path, model_dir: Path, base: ModelName, out: Path, shard: int = 0
     from turion_extract.layout import Layout
     from turion_extract.model import load_tokenizer
 
-    from expand_extract.api import base_snapshot
-    from expand_extract.model import greedy_settings, merged_model
+    from expand_extruct.api import base_snapshot
+    from expand_extruct.model import greedy_settings, merged_model
 
     out.mkdir(parents=True, exist_ok=True)
     path = out / 'results.jsonl'

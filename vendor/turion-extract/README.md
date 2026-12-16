@@ -8,4 +8,4 @@ them.
 Expand Extruct uses the package's prompt layout (`layout.Layout`), extraction heads (`model.ExtractHeads`), their
 decoding (`model.decode`), loss (`model.field_losses`), target derivation (`derive.derive`), validation score
 (`score.score_rows`) and the Gemma 4 12B loader (`model.load_model`), as the released models were trained and measured.
-Do not change these files; changes belong in `expand_extract/`.
+Do not change these files; changes belong in `expand_extruct/`.
