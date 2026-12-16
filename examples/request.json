@@ -1,14 +1,33 @@
 {
  "state": "INVOICE INV-2026-0418\nNorthgate Supplies Ltd, 12 Mill Road, Leeds\nBill to: Bluewater Logistics, attn. Priya Raman\nIssued: 3 March 2026\nYour order ref.: PO-77812\n\n2 x Office chair, ergonomic   189.00   378.00\n1 x Desk lamp LED              42.50    42.50\nSubtotal 420.50\nVAT 20% 84.10\nTotal due 504.60 GBP\nPayment terms: 30 days from the invoice date. Bank transfer to GB29 NWBK 6016 1331 9268 19.",
  "fields": {
-  "invoice_number": {"type": "text"},
-  "issued": {"type": "date"},
-  "total": {"type": "number", "unit": "GBP", "decimals": 2},
-  "payment_term": {"type": "duration", "unit": "days"},
-  "items": {"type": "list", "items": "text", "instructions": "Product descriptions"},
-  "customer_contact": {"type": "text"},
-  "due_date": {"type": "date", "instructions": "Date the payment is due"},
-  "delivery_date": {"type": "date"}
+  "invoice_number": {
+   "type": "text"
+  },
+  "issued": {
+   "type": "date"
+  },
+  "total": {
+   "type": "number",
+   "unit": "GBP",
+   "decimals": 2
+  },
+  "payment_term": {
+   "type": "duration",
+   "unit": "days"
+  },
+  "items": {
+   "type": "list",
+   "items": "text",
+   "instructions": "Product descriptions"
+  },
+  "customer": {
+   "type": "text",
+   "instructions": "The company billed"
+  },
+  "delivery_date": {
+   "type": "date"
+  }
  },
  "reference_date": "2026-03-10"
 }

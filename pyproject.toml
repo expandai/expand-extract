@@ -52,4 +52,7 @@ expand_extract = ["data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["gpu: needs a CUDA GPU, the base models and the vendored Turion package (run on a GPU machine only)"]
+
+[tool.ruff]
+line-length = 160
+extend-exclude = ["vendor"]

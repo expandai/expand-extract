@@ -21,7 +21,7 @@ Apache-2.0.
 
 ## Quickstart
 
-Linux, one NVIDIA GPU with CUDA 12.6 drivers (medium needs about 16 GB, large about 32 GB), [uv](https://docs.astral.sh/uv/)
+Linux, one NVIDIA GPU with CUDA 12.6 drivers (GPU memory: small about 11 GB, medium 16 GB, large 26 GB), [uv](https://docs.astral.sh/uv/)
 and [git LFS](https://git-lfs.com/). The base models are gated on Hugging Face: accept Gemma's terms on the model pages
 and log in (`hf auth login`); the pinned base checkpoint is downloaded on first use.
 
@@ -34,8 +34,8 @@ uv run expand-extract extract --model medium --request examples/request.json
 
 ```json
 {
- "answers": {"customer": "Dana Ruiz", "ordered_on": "2026-10-03", "price": 420.0, "days_to_deliver": 11, "tracking_number": null,
-             "people": ["Dana Ruiz"]},
+ "answers": {"invoice_number": "INV-2026-0418", "issued": "2026-03-03", "total": 504.6, "payment_term": 30,
+             "items": ["Office chair, ergonomic", "Desk lamp LED"], "customer": "Bluewater Logistics", "delivery_date": null},
  "missing": []
 }
 ```
@@ -56,18 +56,19 @@ result = model.extract({
         'po_number': {'type': 'text', 'instructions': 'The customer purchase order number'},
     },
 })
-result['answers']  # {'invoice_number': {'value': 'INV-0042'}, 'total': {'value': 1250}, ...}
+result['answers']  # {'invoice_number': {'value': 'INV-0042'}, 'total': {'value': 1250}, 'issued': {'value': '2026-03-03'},
+                   #  'payment_term': {'value': 30}, 'po_number': {'value': None}}
 ```
 
 A request is the Extract Index format: the document as plain text (`state`), the fields with their type (`text`, `number`,
 `date`, `time`, `datetime`, `duration`, or `list` with `items` of `text`, `number` or `date`) and optional `unit`,
 `decimals`, `integer` and `instructions`, and an optional `reference_date` (`YYYY-MM-DD`) for dates written without a year
 or relative to today. Dates and times come back as ISO strings, numbers and durations as numbers (a duration in the field's
-unit). `missing` lists the fields whose reply could not be read as a value of their type (none of the 10,619 fields of our
-development set). `expand-extract evaluate --model medium --suite <dir> --out <dir>` decodes a whole suite of requests in
-the benchmark's format and writes one record per request.
+unit). `missing` lists the fields whose reply could not be read as a value of their type (on our development set, 8, 2
+and 3 of 10,619 fields for small, medium and large). `expand-extract evaluate --model medium --suite <dir> --out <dir>`
+decodes a whole suite of requests in the benchmark's format and writes one record per request.
 
-Loading compiles the passes for every shape they take (CUDA graphs) before the first request: about 15 minutes the first
+Loading compiles the passes for every shape they take (CUDA graphs) before the first request: 10 to 15 minutes the first
 time, a few minutes once torch's compile cache is warm. A prompt and its fields must fit 8,192 KV slots.
 
 ## How it works: point, then write
@@ -163,6 +164,26 @@ Extract Index, SQuAD 2.0 shuffled, all 1,997 requests:
 - `vendor/turion-extract/`: Turion Extract's inference package (prompt layout, heads, their decoding and loss), unmodified.
 - `tests/`: `uv run pytest tests --ignore tests/gpu` needs no GPU; `tests/gpu` runs on the CPU too, but needs the large
   model's base checkpoint in the Hugging Face cache for its config (`uv run pytest tests`).
+
+## Checks
+
+- **Same answers as the models were measured with.** This package was cut down from the decoder the models were
+  benchmarked and deployed with. On our development set (1,734 requests in the benchmark's format from the same sources
+  but CORD, none of them in the benchmark or in the training data), on one H100, the original decoder and this package
+  write the same tokens for every field of every request (medium: all 1,734; small and large: the first 300 each).
+  Development index against the benchmarked runs (A100s, written without drafts), with paired bootstrap 95% intervals;
+  the differences are bf16 near-ties:
+
+  | Model | This package | Benchmarked | Difference |
+  | --- | --- | --- | --- |
+  | `small` | 81.66 | 81.67 | −0.01 [−0.14, +0.13] |
+  | `medium` | 85.24 | 85.21 | +0.03 [−0.11, +0.16] |
+  | `large` | 88.74 | 88.65 | +0.09 [−0.04, +0.22] |
+
+- **Training data.** The build reproduces the original build byte for byte, and the synthetic generator's 15,000
+  documents (seed 0) are byte for byte those the released models were trained on.
+- **Training.** `scripts/train.sh small <dir> smoke` runs every step on a few hundred rows (the heads-only step's check:
+  0 of 410 LoRA tensors changed), and the model it writes loads and decodes with this package.
 
 ## License and credits
 
