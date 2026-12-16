@@ -237,7 +237,7 @@ def train_task(task_class: type[JointTask], train: Path, val: Path, base: ModelN
     heads.train()
 
     def save(path: Path, step: int, val: dict | None):
-        card = model_card(hparams, heads, f'expand-extract-{base}', spec.base)
+        card = model_card(hparams, heads, f'expand-extruct-{base}', spec.base)
         save_model(path, peft_model, heads, tokenizer, card, {'step': step, 'val': val, 'config': config})
 
     last = len(steps) if hparams.max_steps is None else min(len(steps), start + hparams.max_steps)

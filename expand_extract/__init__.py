@@ -1,4 +1,4 @@
-"""Expand Extract: structured extraction with Gemma 4, a LoRA and pointer heads. See README.md."""
+"""Expand Extruct: structured extraction with Gemma 4, a LoRA and pointer heads. See README.md."""
 
 __all__ = ['ExtractModel']
 

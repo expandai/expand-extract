@@ -1,4 +1,4 @@
-# Expand Extract
+# Expand Extruct
 
 Structured extraction models: give them a document and a set of typed fields, and they return one value per field, or
 null when the document does not say. Three sizes, each Gemma 4 with a LoRA adapter and extraction heads that we trained:
@@ -23,7 +23,7 @@ Linux, one NVIDIA GPU with CUDA 12.6 drivers (GPU memory: small about 11 GB, med
 log in (`hf auth login`); the pinned base checkpoint and our weights are downloaded on first use.
 
 ```bash
-git clone https://github.com/expandai/expand-extract && cd expand-extract
+git clone https://github.com/expandai/expand-extruct && cd expand-extruct
 uv sync
 ```
 
@@ -79,8 +79,8 @@ time, a few minutes once torch's compile cache is warm. A prompt and its fields 
 
 ## Weights
 
-On Hugging Face: [expandaix/expand-extract-small](https://huggingface.co/expandaix/expand-extract-small),
-[-medium](https://huggingface.co/expandaix/expand-extract-medium) and [-large](https://huggingface.co/expandaix/expand-extract-large),
+On Hugging Face: [expandaix/expand-extruct-small](https://huggingface.co/expandaix/expand-extruct-small),
+[-medium](https://huggingface.co/expandaix/expand-extruct-medium) and [-large](https://huggingface.co/expandaix/expand-extruct-large),
 each with the model's LoRA adapter and heads, its model card (`turion_extract.json`) and the tokenizer it was trained
 with. `expand_extract/models.py` pins the commit of each and of its base checkpoint, and every file's sha256, checked
 when a model loads. The large model's tokenizer is the one it was trained with, which differs slightly from the current

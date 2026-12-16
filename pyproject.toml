@@ -1,7 +1,7 @@
 [project]
 name = "expand-extract"
 version = "0.1.0"
-description = "Expand Extract: Gemma 4 extraction models that point at every field in one pass, then write all fields in parallel"
+description = "Expand Extruct: Gemma 4 extraction models that point at every field in one pass, then write all fields in parallel"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]

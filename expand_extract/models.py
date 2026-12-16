@@ -26,7 +26,7 @@ class ModelSpec:
 
     @property
     def weights_repo(self) -> str:
-        return f'{HUB_ORG}/expand-extract-{self.name}'
+        return f'{HUB_ORG}/expand-extruct-{self.name}'
 
 
 MODELS: dict[str, ModelSpec] = {
