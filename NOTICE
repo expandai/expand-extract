@@ -1,10 +1,11 @@
 Expand Extract
 Copyright 2026 Expand AI
 
-This product includes the LoRA adapters and extraction heads of three models trained on top of
-Gemma 4 (google/gemma-4-E2B-it, google/gemma-4-E4B-it, google/gemma-4-12B-it) by Google, which are
-licensed under the Apache License, Version 2.0. The base model weights are not included; they are
-downloaded from Hugging Face. The tokenizer files in weights/ are Gemma 4's.
+The models' LoRA adapters and extraction heads (on Hugging Face: expandaix/expand-extract-small,
+expandaix/expand-extract-medium, expandaix/expand-extract-large) were trained on top of Gemma 4
+(google/gemma-4-E2B-it, google/gemma-4-E4B-it, google/gemma-4-12B-it) by Google, which is licensed
+under the Apache License, Version 2.0. Neither the base model weights nor ours are included in this
+repository; both are downloaded from Hugging Face. The models' tokenizer files are Gemma 4's.
 
 This product includes Turion Extract's inference package (vendor/turion-extract), unmodified:
   Turion Extract alpha

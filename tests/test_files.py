@@ -1,20 +1,19 @@
-"""The released files: every weights file matches its pinned digest (git LFS objects pulled), and the vendored package is
-byte for byte its pinned copy (read as bytes, never imported here)."""
+"""The released files: every model's small files (configuration, model card, tokenizer) download from its Hugging Face
+repository at the pinned commit and match their digests (the safetensors are checked the same way when a model loads),
+and the vendored package is byte for byte its pinned copy (read as bytes, never imported here)."""
 import hashlib
 from pathlib import Path
 
 import pytest
 
-from expand_extract.models import MODELS, check_weights
+from expand_extract.models import MODELS, WEIGHT_FILES, released_weights
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.mark.parametrize('name', sorted(MODELS))
-def test_weights_match_their_digests(name):
-    spec = MODELS[name]
-    assert sorted(p.name for p in spec.weights.iterdir()) == sorted(spec.sha256)
-    check_weights(spec, spec.weights)
+def test_released_files_match_their_digests(name):
+    released_weights(MODELS[name], tuple(f for f in WEIGHT_FILES if not f.endswith('.safetensors')))
 
 
 def test_vendored_package_matches_its_digests():

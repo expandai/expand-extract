@@ -14,7 +14,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from expand_extract.models import MODELS, ModelName, ModelSpec, check_weights
+from expand_extract.models import MODELS, ModelName, ModelSpec, hub_snapshot, released_weights
 from expand_extract.request import ExtractRequest, value_fits
 
 log = logging.getLogger(__name__)
@@ -44,11 +44,7 @@ class TooLong(Exception):
 def base_snapshot(spec: ModelSpec) -> Path:
     """The base model at its pinned commit in the Hugging Face cache (downloaded the first time; gated: accept Gemma's
     terms on the hub and log in first)."""
-    from huggingface_hub import snapshot_download
-
-    snapshot = Path(snapshot_download(spec.base, revision=spec.revision))
-    assert snapshot.name == spec.revision, (snapshot, spec.revision)
-    return snapshot
+    return hub_snapshot(spec.base, spec.revision)
 
 
 def checked_answers(result: dict, fields: dict) -> dict:
@@ -75,8 +71,7 @@ class ExtractModel:
         """Load a released model on GPU 0 (`weights`: another directory of weights for the same base, e.g. one you trained)."""
         spec = MODELS[name]
         if weights is None:
-            weights = spec.weights
-            check_weights(spec, weights)
+            weights = released_weights(spec)
         snapshot = base_snapshot(spec)
         gpu = ThreadPoolExecutor(max_workers=1, thread_name_prefix='expand-extract-gpu')
         loaded, branches, startup = gpu.submit(prepare, spec, snapshot, weights, cache_len, max_new_tokens).result()

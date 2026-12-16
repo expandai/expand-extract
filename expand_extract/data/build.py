@@ -31,13 +31,12 @@ from expand_extract.data import sources as S
 from expand_extract.data import synth
 from expand_extract.data.download import CUAD_TRAIN, SOURCES as DOWNLOADS
 from expand_extract.data.rows import ROW_KEYS, write_rows
-from expand_extract.models import MODELS, TOKENIZER_FILES
+from expand_extract.models import MODELS, TOKENIZER_FILES, released_weights
 
 SOURCES = ('squad2', 'cuad', 'cord', 'drop', 'tatqa', 'fewnerd')  # row order before the shuffle
 EXCLUSIONS = Path(__file__).with_name('exclusions.json')
 REASONS = ('benchmark_overlap', 'dev_holdout')
 # The tokenizer the released models were trained with (Gemma 4 12B's, as shipped with the large model's weights).
-RELEASE_TOKENIZER = MODELS['large'].weights
 RELEASE_TOKENIZER_SHA256 = {name: MODELS['large'].sha256[name] for name in TOKENIZER_FILES}
 
 
@@ -129,6 +128,10 @@ def check_excluded(source: str, cands: list[S.Candidate], exclusions: dict):
 
 
 # --------------------------------------------------------------------------- tokenizer
+def release_tokenizer() -> Path:
+    return released_weights(MODELS['large'], TOKENIZER_FILES)
+
+
 def tokenizer_hashes(d: Path, release: bool) -> dict[str, str]:
     """sha256 of the tokenizer files in `d`; the release's directory must hold exactly the released files."""
     hashes = {n: hashlib.sha256((d / n).read_bytes()).hexdigest() for n in RELEASE_TOKENIZER_SHA256}
@@ -168,7 +171,7 @@ def main(raw: Path, out: Path, tokenizer: Path | None = None, synth_n: int = 150
         raw: Directory of download.py (one subdirectory per source).
         out: New output directory: train.jsonl.gz, val.jsonl.gz, manifest.json.
         tokenizer: Directory with the tokenizer files (tokenizer.json, tokenizer_config.json, chat_template.jinja);
-            default: the released models' (the repository's weights/large).
+            default: the released models' (the large model's released weights).
         synth_n: Synthetic business documents (synth.generate(synth_n, seed)).
         seed: Seed of every draw.
         squad2_seed: Seed of the order of a SQuAD 2.0 paragraph's questions (sources.squad_order).
@@ -183,7 +186,7 @@ def main(raw: Path, out: Path, tokenizer: Path | None = None, synth_n: int = 150
     from turion_extract.model import load_tokenizer
 
     out.mkdir(parents=True)
-    tok_dir = tokenizer or RELEASE_TOKENIZER
+    tok_dir = tokenizer or release_tokenizer()
     manifest: dict = {'seed': seed, 'squad2_seed': squad2_seed, 'max_len': max_len, 'synth_n': synth_n, 'val_pct': val_pct,
                       'val_max_per_source': val_max_per_source, 'max_documents_per_source': max_documents_per_source,
                       'exclusions_sha256': hashlib.sha256(EXCLUSIONS.read_bytes()).hexdigest(),

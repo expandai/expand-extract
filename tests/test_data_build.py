@@ -161,9 +161,10 @@ def test_download_must_match_the_pinned_revision(raw):
 
 
 def test_release_tokenizer_files(tmp_path):
-    assert B.tokenizer_hashes(B.RELEASE_TOKENIZER, release=True) == B.RELEASE_TOKENIZER_SHA256
+    release = B.release_tokenizer()
+    assert B.tokenizer_hashes(release, release=True) == B.RELEASE_TOKENIZER_SHA256
     for name in B.RELEASE_TOKENIZER_SHA256:
-        (tmp_path / name).write_bytes((B.RELEASE_TOKENIZER / name).read_bytes())
+        (tmp_path / name).write_bytes((release / name).read_bytes())
     (tmp_path / 'tokenizer_config.json').write_text('{}')
     with pytest.raises(AssertionError):
         B.tokenizer_hashes(tmp_path, release=True)

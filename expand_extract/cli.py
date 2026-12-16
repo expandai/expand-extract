@@ -69,7 +69,7 @@ def evaluate(suite: Path, out: Path, model: ModelName = 'medium', weights: Path 
             if (i + 1) % 100 == 0:
                 logging.info('%d/%d requests, %.0f s', i + 1, len(rows), time.perf_counter() - started)
     seconds = [sum(json.loads(line)['seconds'].values()) for line in (out / 'results.jsonl').open()]
-    summary = {'model': model, 'weights': str(weights or loaded.spec.weights), 'requests': len(rows), 'wall_seconds': time.perf_counter() - started,
+    summary = {'model': model, 'weights': str(weights or f'{loaded.spec.weights_repo}@{loaded.spec.weights_revision}'), 'requests': len(rows), 'wall_seconds': time.perf_counter() - started,
                'mean_seconds_per_request': sum(seconds) / len(seconds), 'startup': loaded.startup}
     (out / 'summary.json').write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary, indent=1))

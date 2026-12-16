@@ -13,17 +13,16 @@ null when the document does not say. Three sizes, each Gemma 4 with a LoRA adapt
 Extract Index with SQuAD 2.0's questions shuffled, all 1,997 requests; seconds on one A100, one request at a time.
 **How it works and results: see [BLOG.md](BLOG.md).**
 
-This repository holds the weights, the inference code, the full training pipeline and the synthetic document generator,
-under Apache-2.0.
+This repository holds the inference code, the full training pipeline and the synthetic document generator, under
+Apache-2.0; the weights are on Hugging Face.
 
 ## Install
 
-Linux, one NVIDIA GPU with CUDA 12.6 drivers (GPU memory: small about 11 GB, medium 16 GB, large 26 GB),
-[uv](https://docs.astral.sh/uv/) and [git LFS](https://git-lfs.com/). The base models are gated on Hugging Face: accept
-Gemma's terms on the model pages and log in (`hf auth login`); the pinned base checkpoint is downloaded on first use.
+Linux, one NVIDIA GPU with CUDA 12.6 drivers (GPU memory: small about 11 GB, medium 16 GB, large 26 GB) and
+[uv](https://docs.astral.sh/uv/). The base models are gated on Hugging Face: accept Gemma's terms on the model pages and
+log in (`hf auth login`); the pinned base checkpoint and our weights are downloaded on first use.
 
 ```bash
-git lfs install
 git clone https://github.com/expandai/expand-extract && cd expand-extract
 uv sync
 ```
@@ -80,10 +79,12 @@ time, a few minutes once torch's compile cache is warm. A prompt and its fields 
 
 ## Weights
 
-`weights/{small,medium,large}/` hold each model's LoRA adapter and heads (`*.safetensors`, git LFS), its model card
-(`turion_extract.json`) and the tokenizer it was trained with; `expand_extract/models.py` pins the base checkpoint's
-commit and every file's sha256, checked when a model loads. The large model's tokenizer is the one it was trained with,
-which differs slightly from the current Gemma 4 12B tokenizer on Hugging Face.
+On Hugging Face: [expandaix/expand-extract-small](https://huggingface.co/expandaix/expand-extract-small),
+[-medium](https://huggingface.co/expandaix/expand-extract-medium) and [-large](https://huggingface.co/expandaix/expand-extract-large),
+each with the model's LoRA adapter and heads, its model card (`turion_extract.json`) and the tokenizer it was trained
+with. `expand_extract/models.py` pins the commit of each and of its base checkpoint, and every file's sha256, checked
+when a model loads. The large model's tokenizer is the one it was trained with, which differs slightly from the current
+Gemma 4 12B tokenizer on Hugging Face.
 
 ## Training
 
@@ -111,7 +112,7 @@ are the same.
 On our development set (1,734 requests), the decoder the models were benchmarked and deployed with and this package
 write the same tokens for every field of every request (medium: all 1,734; small and large: the first 300 each), and the
 development index matches the benchmarked runs: small 81.66 against 81.67, medium 85.24 against 85.21, large 88.74
-against 88.65. `uv run pytest tests --ignore tests/gpu` needs no GPU; `tests/gpu` runs on the CPU but needs the large
+against 88.65. `uv run pytest tests --ignore tests/gpu` needs no GPU (it downloads the models' small files); `tests/gpu` runs on the CPU but needs the large
 model's base checkpoint in the Hugging Face cache.
 
 ## License and credits

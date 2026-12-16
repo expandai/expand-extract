@@ -2,7 +2,6 @@
 heads' drafts and the guesses propose, every field's reply is exactly what the model writes (its script), and decoding the
 fields together takes, pass for pass, what each field takes alone."""
 import random
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -10,9 +9,9 @@ import pytest
 from expand_extract.data import synth
 from expand_extract.field_decode import drive, field_loops
 from expand_extract.fields import one_field
+from expand_extract.models import MODELS, TOKENIZER_FILES, released_weights
 from expand_extract.reply import target_json
 
-WEIGHTS = Path(__file__).resolve().parents[1] / 'weights' / 'medium'
 OFF_SCRIPT = 5  # what the scripted model writes once it has been fed a token that is not its script's
 
 
@@ -20,7 +19,7 @@ OFF_SCRIPT = 5  # what the scripted model writes once it has been fed a token th
 def tok():
     from transformers import AutoTokenizer
 
-    return AutoTokenizer.from_pretrained(WEIGHTS)
+    return AutoTokenizer.from_pretrained(released_weights(MODELS['medium'], TOKENIZER_FILES))
 
 
 class ScriptedBranches:

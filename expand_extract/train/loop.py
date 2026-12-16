@@ -23,7 +23,7 @@ import torch
 import torch.distributed as dist
 
 from expand_extract.data.rows import read_rows
-from expand_extract.models import MODELS, TOKENIZER_FILES, ModelName, sha256
+from expand_extract.models import MODELS, TOKENIZER_FILES, ModelName, released_weights, sha256
 from expand_extract.train.batching import micro_batches, plan_steps, rank_share
 from expand_extract.train.lm import build_model, check_trainable
 from expand_extract.train.task import HParams, JointTask, Parts
@@ -156,8 +156,8 @@ def checkpoints(run_dir: Path) -> list[Path]:
 
 def train_task(task_class: type[JointTask], train: Path, val: Path, base: ModelName, run_dir: Path, hparams: HParams, init_from: Path | None,
                eval_only: bool, resume: bool):
-    """Train `task_class` on `base`'s pinned base model (the tokenizer: the one in that model's released weights
-    directory) and write the run directory: config.json, the log's summary.json, checkpoints/ and final/."""
+    """Train `task_class` on `base`'s pinned base model (the tokenizer: the one in that model's released weights) and
+    write the run directory: config.json, the log's summary.json, checkpoints/ and final/."""
     from accelerate import Accelerator
     from transformers import get_linear_schedule_with_warmup
     from turion_extract import derive as D
@@ -171,7 +171,7 @@ def train_task(task_class: type[JointTask], train: Path, val: Path, base: ModelN
     rank, world, device = acc.process_index, acc.num_processes, acc.device
     say = acc.print
     spec = MODELS[base]
-    snapshot, tokenizer = base_snapshot(spec), spec.weights
+    snapshot, tokenizer = base_snapshot(spec), released_weights(spec, TOKENIZER_FILES)
     tok = M.load_tokenizer(str(tokenizer))
     layout_ = L.Layout(tok, max_len=hparams.max_len)
     torch.manual_seed(hparams.seed)
