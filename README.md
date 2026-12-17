@@ -5,12 +5,13 @@ null when the document does not say. Three sizes, each Gemma 4 with a LoRA adapt
 
 | Model | Base | Extract Index | Seconds per request |
 | --- | --- | --- | --- |
-| `small` | [Gemma 4 E2B](https://huggingface.co/google/gemma-4-E2B-it) | 83.25 | 0.109 |
-| `medium` | [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) | 86.38 | 0.150 |
-| `large` | [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it) | 89.45 | 0.272 |
-| Turion Extract alpha (previous best) | Gemma 4 12B | 71.78 (75.30 as published) | 0.112 |
+| `small` | [Gemma 4 E2B](https://huggingface.co/google/gemma-4-E2B-it) | 83.30 | 0.052 |
+| `medium` | [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) | 86.42 | 0.077 |
+| `large` | [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it) | 89.49 | 0.137 |
+| Turion Extract alpha (previous best) | Gemma 4 12B | 71.78 (75.30 as published) | 0.061 |
 
-Extract Index with SQuAD 2.0's questions shuffled, all 1,997 requests; seconds on one A100, one request at a time.
+Extract Index with SQuAD 2.0's questions shuffled, all 1,997 requests; seconds per request on one NVIDIA H100, one request
+at a time, mean over a 300-request sample (Turion Extract alpha with its own code on the same GPU).
 **How it works and results: see [the blog post](https://expand.ai/blog/fast-accurate-structured-data-from-documents).**
 
 This repository holds the inference code, the full training pipeline and the synthetic document generator, under
@@ -18,7 +19,7 @@ Apache-2.0; the weights are on Hugging Face.
 
 ## Install
 
-Linux, one NVIDIA GPU with CUDA 12.6 drivers (GPU memory: small about 11 GB, medium 16 GB, large 26 GB) and
+Linux, one NVIDIA GPU with CUDA 12.6 drivers (GPU memory: small about 11 GB, medium 17 GB, large 31 GB) and
 [uv](https://docs.astral.sh/uv/). The base models are gated on Hugging Face: accept Gemma's terms on the model pages and
 log in (`hf auth login`); the pinned base checkpoint and our weights are downloaded on first use.
 
@@ -74,8 +75,8 @@ per line), writing one record per request:
 uv run expand-extruct evaluate --model medium --suite <dir> --out <new dir>
 ```
 
-Loading compiles the passes for every shape they take (CUDA graphs) before the first request: 10 to 15 minutes the first
-time, a few minutes once torch's compile cache is warm. A prompt and its fields must fit 8,192 KV slots.
+Loading compiles the passes for every shape they take and records them as CUDA graphs before the first request: up to 20
+minutes the first time (large takes longest), a few minutes once torch's compile cache is warm. A prompt and its fields must fit 8,192 KV slots.
 
 ## Weights
 
