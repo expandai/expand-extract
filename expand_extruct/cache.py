@@ -1,7 +1,8 @@
 """Static KV caches for the compiled passes.
 
 Every pass after the prompt pass goes through the call `generate()` itself compiles for a static cache
-(`lm.get_compiled_call`: torch.compile, mode reduce-overhead, CUDA graphs). A compiled call needs fixed shapes:
+(`lm.get_compiled_call`: torch.compile), recorded whole as one CUDA graph per shape (pass_graph.py). A graph needs fixed
+shapes:
 - the KV cache: static caches of the sizes in TIERS, every size a view of one buffer of the largest size, so a request
   starts in the smallest size that holds its prompt and HEADROOM, and moving it to a larger size when a pass would not fit
   copies nothing; a pass attends over the current size's slots only;

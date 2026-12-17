@@ -86,11 +86,14 @@ class ExtractModel:
 
     def _extract(self, request: dict) -> dict:
         from expand_extruct.decode import decode
+        from expand_extruct.model import Clock
 
-        prompt = len(self.loaded.prompt_ids(request))  # the layout refuses a prompt past its max_len (turion_extract.layout.TooLong)
+        clock = Clock()
+        enc = self.loaded.layout.encode(request)  # the layout refuses a prompt past its max_len (turion_extract.layout.TooLong)
+        prompt = len(enc.input_ids)
         if prompt + self.loaded.headroom + FIELD_ROOM * len(request['fields']) > self.cache_len:
             raise TooLong(f'{prompt} prompt tokens and {len(request["fields"])} fields do not fit {self.cache_len} KV slots')
-        result = decode(self.loaded, self.branches, request, self.max_new_tokens)
+        result = decode(self.loaded, self.branches, request, enc, clock, self.max_new_tokens)
         return checked_answers(result, request['fields'])
 
 
@@ -101,7 +104,7 @@ def prepare(spec: ModelSpec, snapshot: Path, weights: Path, cache_len: int, max_
 
     import turion_extract
     from expand_extruct.decode import Branches, decode
-    from expand_extruct.model import build, check_shared_pass
+    from expand_extruct.model import Clock, build, check_shared_pass
 
     log.info('turion_extract from %s', turion_extract.__file__)
     loaded = build(spec, snapshot, weights, cache_len)
@@ -111,7 +114,7 @@ def prepare(spec: ModelSpec, snapshot: Path, weights: Path, cache_len: int, max_
     branches.warm()
     log.info('parallel passes compiled in %.0f s', time.perf_counter() - started)
     started = time.perf_counter()
-    result = decode(loaded, branches, SAMPLE_REQUEST, max_new_tokens)
+    result = decode(loaded, branches, SAMPLE_REQUEST, loaded.layout.encode(SAMPLE_REQUEST), Clock(), max_new_tokens)
     assert not result['missing'], result['missing']
     startup = {'shared_pass': shared, 'sample_answers': {k: v['value'] for k, v in result['answers'].items()},
                'sample_seconds': round(time.perf_counter() - started, 3), 'gpu': torch.cuda.get_device_name(0),
