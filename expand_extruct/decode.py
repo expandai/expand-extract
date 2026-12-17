@@ -141,8 +141,8 @@ class Branches:
                   'attention_mask': {'full_attention': full[None, None], 'sliding_attention': sliding[None, None]},
                   'cache': static, 'use_cache': True, 'logits_to_keep': ids.shape[0], 'writer_pass': True}  # writer_attention.py
         logits = call(**inputs, return_dict=True).logits[0].to(torch.float32, copy=True)
-        if self.suppress is not None:
-            logits[:, self.suppress] = float('-inf')
+        if self.suppress is not None:  # index_fill_: a graph cannot record the host-to-device copy of an assigned scalar
+            logits.index_fill_(1, self.suppress, float('-inf'))
         return logits
 
     def eager(self, p: Pass) -> torch.Tensor:
