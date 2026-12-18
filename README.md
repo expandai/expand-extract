@@ -3,15 +3,16 @@
 Structured extraction models: give them a document and a set of typed fields, and they return one value per field, or
 null when the document does not say. Three sizes, each Gemma 4 with a LoRA adapter and extraction heads that we trained:
 
-| Model | Base | Extract Index | Seconds per request |
-| --- | --- | --- | --- |
-| `small` | [Gemma 4 E2B](https://huggingface.co/google/gemma-4-E2B-it) | 83.30 | 0.052 |
-| `medium` | [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) | 86.42 | 0.077 |
-| `large` | [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it) | 89.49 | 0.137 |
-| Turion Extract alpha (previous best) | Gemma 4 12B | 71.78 (75.30 as published) | 0.061 |
+| Model | Base | Extract Index | Seconds per request, A100 | Seconds per request, H100 |
+| --- | --- | --- | --- | --- |
+| `small` | [Gemma 4 E2B](https://huggingface.co/google/gemma-4-E2B-it) | 83.25 | 0.078 | 0.046 |
+| `medium` | [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) | 86.43 | 0.119 | 0.066 |
+| `large` | [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it) | 89.44 | 0.243 | 0.122 |
+| Turion Extract alpha (previous best) | Gemma 4 12B | 71.78 (75.30 as published) | 0.120 | 0.061 |
 
-Extract Index with SQuAD 2.0's questions shuffled, all 1,997 requests; seconds per request on one NVIDIA H100, one request
-at a time, mean over a 300-request sample (Turion Extract alpha with its own code on the same GPU).
+Extract Index with SQuAD 2.0's questions shuffled, all 1,997 requests (on the A100; the H100 run is within 0.06).
+Seconds per request on one NVIDIA A100 80GB PCIe and on one NVIDIA H100 NVL, one request at a time, mean over a
+300-request sample, with Turion Extract alpha run with its own code on the same GPUs.
 **How it works and results: see [the blog post](https://expand.ai/blog/fast-accurate-structured-data-from-documents).**
 
 This repository holds the inference code, the full training pipeline and the synthetic document generator, under
